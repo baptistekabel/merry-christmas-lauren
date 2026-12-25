@@ -44,13 +44,19 @@ input:focus-visible~span,#send:focus-visible{outline:2px solid #e0509a;outline-o
 #where label:hover img{transform:translateY(-3px)}
 #where:has(:checked) label:not(:has(:checked)) img{opacity:.45}
 #where span{padding:0 8px}
-#open{position:fixed;inset:0;z-index:2;width:100%;border:0;padding:0;background:none;color:var(--soft);font:inherit;letter-spacing:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s}
+#open{position:fixed;inset:0;z-index:2;width:100%;border:0;padding:0;background:none;color:var(--soft);font:inherit;letter-spacing:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
 #open:focus-visible{outline:2px solid #e0509a;outline-offset:-8px}
 #open .bauble{margin-bottom:24px}
-main{transition:opacity 1.6s .4s,transform 1.8s .4s cubic-bezier(.2,.8,.2,1)}
-.closed main{opacity:0;transform:translateY(14px);visibility:hidden}
+.closed main{visibility:hidden}
+body{overflow-x:clip}
+#open .bauble{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.07)}}
+h1 span{display:inline-block}
+.bloom,.ring{position:fixed;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity}
+.bloom{width:200vmax;height:200vmax;margin:-100vmax;background:radial-gradient(circle,rgba(255,150,225,.75),rgba(255,176,205,.5) 18%,rgba(170,190,255,.38) 36%,rgba(255,255,255,0) 66%)}
+.ring{width:64px;height:64px;margin:-32px;border:1px solid #f08cc8}
 body:not(.closed) #open{opacity:0;visibility:hidden}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="closed">
@@ -58,7 +64,7 @@ body:not(.closed) #open{opacity:0;visibility:hidden}
 <button id="open" type="button"><span class="bauble" aria-hidden="true"><i class="i0 on"></i></span>tap to open</button>
 <main>
   <div class="bauble" aria-hidden="true"><i class="i0 on"></i><i class="i1"></i><i class="i2"></i><i class="i3"></i></div>
-  <h1>merry christmas lauren.</h1>
+  <h1><span>merry</span> <span>christmas</span> <span>lauren.</span></h1>
   <p>your gift is a trip. you choose where and when.</p>
   <fieldset><legend>where</legend><div class="row" id="where"></div></fieldset>
   <fieldset><legend>when</legend><div class="row" id="when"></div></fieldset>
@@ -121,14 +127,62 @@ body:not(.closed) #open{opacity:0;visibility:hidden}
     });
     setTimeout(() => ac.close(), 10000);
   };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let gust = null;
+
+  // Opening: the bauble swells, a wave of colour spreads and melts to white,
+  // the bauble floats up to its place, then everything rises in, one after the other.
+  const reveal = () => {
+    const from = document.querySelector('#open .bauble').getBoundingClientRect();
+    const orb = document.querySelector('main .bauble'), to = orb.getBoundingClientRect();
+    const x = from.left + from.width / 2, y = from.top + from.height / 2;
+    const dx = x - to.left - to.width / 2, dy = y - to.top - to.height / 2;
+    $('open').querySelector('.bauble').style.visibility = 'hidden';
+    const at = (cls, frames, opts) => {
+      const el = document.createElement('div');
+      el.className = cls; el.style.left = x + 'px'; el.style.top = y + 'px';
+      document.body.insertBefore(el, document.querySelector('main'));
+      el.animate(frames, { fill: 'backwards', ...opts }).onfinish = () => el.remove();
+    };
+    at('bloom', [
+      { transform: 'scale(0)', opacity: 0 },
+      { transform: 'scale(.3)', opacity: 1, offset: .28 },
+      { transform: 'scale(1)', opacity: 0 }
+    ], { duration: 3000, delay: 350, easing: 'cubic-bezier(.3,.1,.3,1)' });
+    for (let i = 0; i < 3; i++) at('ring', [
+      { transform: 'scale(1)', opacity: .7 },
+      { transform: `scale(${7 + i * 3})`, opacity: 0 }
+    ], { duration: 2400, delay: 420 + i * 300, easing: 'cubic-bezier(.15,.7,.3,1)' });
+    orb.animate([
+      { transform: `translate(${dx}px,${dy}px) scale(1)`, easing: 'ease-in-out' },
+      { transform: `translate(${dx}px,${dy}px) scale(.86)`, offset: .13, easing: 'cubic-bezier(.3,0,.2,1)' },
+      { transform: `translate(${dx}px,${dy}px) scale(1.5)`, offset: .4, easing: 'cubic-bezier(.65,0,.15,1)' },
+      { transform: 'none' }
+    ], { duration: 2600, fill: 'backwards' });
+    const rise = (el, delay, dist, scale = 1) => el.animate([
+      { opacity: 0, transform: `translateY(${dist}px) scale(${scale})` },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 1500, delay, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)' });
+    let t = 1900;
+    document.querySelectorAll('h1 span').forEach(e => rise(e, t += 140, 16));
+    rise(document.querySelector('main > p'), t += 180, 16);
+    rise(document.querySelector('fieldset legend'), t += 160, 14);
+    document.querySelectorAll('#where label').forEach(e => rise(e, t += 150, 44, .94));
+    rise(document.querySelectorAll('legend')[1], t += 180, 14);
+    document.querySelectorAll('#when label').forEach(e => rise(e, t += 70, 18));
+    rise($('send'), t += 140, 18);
+    gust = { x, y, t: performance.now() + 420 };
+  };
   $('open').addEventListener('click', () => {
+    scrollTo(0, 0);
     document.body.classList.remove('closed');
+    if (!calm) reveal();
     try { chime(); } catch {}
   }, { once: true });
 
   // Slow, sparse snow.
   const cv = $('snow'), cx = cv.getContext('2d');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!calm) {
     let W, H, flakes = [], last = 0;
     const flake = y => { const z = Math.random(); return { x: Math.random() * W, y, r: 1.2 + z * 2.4, v: 14 + z * 22, a: .35 + z * .4, p: Math.random() * 6.3 }; };
     const size = () => {
@@ -141,7 +195,11 @@ body:not(.closed) #open{opacity:0;visibility:hidden}
     const draw = now => {
       const dt = Math.min(.05, (now - last) / 1000); last = now;
       cx.clearRect(0, 0, W, H);
+      // The opening gently pushes the snow outwards.
+      const age = gust ? (now - gust.t) / 1000 : -1;
+      const push = age > 0 && age < 3 ? 260 * Math.exp(-age * 1.8) * Math.min(1, age * 4) * dt : 0;
       flakes.forEach((f, i) => {
+        if (push) { const a = f.x - gust.x, b = f.y - gust.y, d = Math.hypot(a, b) || 1; f.x += a / d * push; f.y += b / d * push; }
         f.y += f.v * dt; f.p += dt * .6;
         if (f.y > H + 5) f = flakes[i] = flake(-5);
         cx.fillStyle = `rgba(178,200,224,${f.a})`;
