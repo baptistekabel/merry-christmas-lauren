@@ -96,7 +96,13 @@ body:not(.closed) #open{opacity:0;visibility:hidden}
       $('send').removeAttribute('aria-disabled');
     }
   };
-  document.addEventListener('change', update);
+  // A soft note for each option, one pitch per position.
+  const taps = [0, 1, 2, 3, 4, 5].map(i => { const a = new Audio(`snd/tap${i}.wav`); a.preload = 'auto'; return a; });
+  document.addEventListener('change', e => {
+    update();
+    const a = taps[e.target.id.split('-')[1]];
+    if (a) { a.currentTime = 0; a.play().catch(() => {}); }
+  });
   update();
 
   // Played as a media file, not Web Audio: iPhones mute Web Audio in silent mode, but not media.
