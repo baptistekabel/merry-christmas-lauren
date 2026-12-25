@@ -35,7 +35,7 @@ label span,#send{display:flex;align-items:center;justify-content:center;min-heig
 label:hover span{background:#e8e8e8}
 input:checked~span{background:#222;color:#fff}
 input:focus-visible~span,#send:focus-visible{outline:2px solid #e0509a;outline-offset:3px}
-#send{margin-top:36px;color:#8a8a8a;text-decoration:none;cursor:default}
+#send{min-width:110px;margin-top:36px;color:#8a8a8a;text-decoration:none;cursor:default}
 #send[href]{background:#222;color:#fff;cursor:pointer}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #where{flex-wrap:nowrap;gap:12px;width:min(460px,calc(100vw - 40px));max-width:none}
@@ -68,7 +68,7 @@ body:not(.closed) #open{opacity:0;visibility:hidden}
   <p>your gift is a trip. you choose where and when.</p>
   <fieldset><legend>where</legend><div class="row" id="where"></div></fieldset>
   <fieldset><legend>when</legend><div class="row" id="when"></div></fieldset>
-  <a id="send" target="_blank" rel="noopener" aria-disabled="true">send on whatsapp</a>
+  <a id="send" target="_blank" rel="noopener" aria-disabled="true">send</a>
 </main>
 <script>
 {
