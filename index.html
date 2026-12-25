@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry christmas lauren</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="your gift is a trip.">
+<meta property="og:title" content="merry christmas lauren.">
+<meta property="og:description" content="tap to open your gift.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='12' fill='%23ec6bb5'/%3E%3Ccircle cx='16' cy='4' r='2.5' fill='none' stroke='%23999' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--ink:#444;--soft:#737373;--pill:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.055em;-webkit-font-smoothing:antialiased}
+main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+h1{font-size:22px;font-weight:400;line-height:1.2;margin:0 0 10px}
+p{margin:0;color:var(--soft);text-wrap:balance}
+.bauble{position:relative;width:64px;height:64px;margin:0 0 30px}
+.bauble::before{content:"";position:absolute;left:50%;top:-10px;width:9px;height:9px;margin-left:-4.5px;border:1.5px solid #bbb;border-radius:50%}
+.bauble i{position:absolute;inset:0;border-radius:50%;filter:blur(2px);opacity:0;transition:opacity .6s}
+.bauble i.on{opacity:1}
+.i0{background:radial-gradient(circle at 48% 45%,#ff7df0,transparent 45%),conic-gradient(from 20deg,#f3cfe0,#e85c9c 25%,#e0609a 40%,#7fa8ff 58%,#b79be8 75%,#f3cfe0)}
+.i1{background:radial-gradient(circle at 45% 40%,#7ff0d0,transparent 50%),conic-gradient(from 20deg,#d5f5ea,#2fbfa6 30%,#3b9bf0 58%,#a8e6c0 80%,#d5f5ea)}
+.i2{background:radial-gradient(circle at 45% 40%,#ffd27a,transparent 50%),conic-gradient(from 20deg,#ffe9cf,#ff8f5c 30%,#f0567a 55%,#ffb9a0 80%,#ffe9cf)}
+.i3{background:radial-gradient(circle at 45% 40%,#c79bff,transparent 50%),conic-gradient(from 20deg,#e8dcff,#8f6cf5 30%,#4fb4ff 58%,#f3a6e0 80%,#e8dcff)}
+fieldset{border:0;margin:28px 0 0;padding:0}
+legend{width:100%;padding:0;margin:0 0 12px;font-size:16px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:400px}
+label{position:relative;cursor:pointer}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label span,#send{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--pill);font-size:16px;transition:background .2s,color .2s}
+label:hover span{background:#e8e8e8}
+input:checked~span{background:#222;color:#fff}
+input:focus-visible~span,#send:focus-visible{outline:2px solid #e0509a;outline-offset:3px}
+#msg{white-space:pre-line;margin-top:36px;min-height:52px;max-width:340px}
+#send{margin-top:14px;color:#8a8a8a;text-decoration:none;cursor:default}
+#send[href]{background:#222;color:#fff;cursor:pointer}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#where{flex-wrap:nowrap;gap:12px;width:min(460px,calc(100vw - 40px));max-width:none}
+#where label{flex:1;background:#fff;border-radius:22px}
+#where img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;margin-bottom:10px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#where label:hover img{transform:translateY(-3px)}
+#where:has(:checked) label:not(:has(:checked)) img{opacity:.45}
+#where span{padding:0 8px}
+#open{position:fixed;inset:0;z-index:2;width:100%;border:0;padding:0;background:none;color:var(--soft);font:inherit;letter-spacing:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s}
+#open:focus-visible{outline:2px solid #e0509a;outline-offset:-8px}
+#open .bauble{margin-bottom:24px}
+main{transition:opacity 1.6s .4s,transform 1.8s .4s cubic-bezier(.2,.8,.2,1)}
+.closed main{opacity:0;transform:translateY(14px);visibility:hidden}
+body:not(.closed) #open{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="closed">
+<canvas id="snow" aria-hidden="true"></canvas>
+<button id="open" type="button"><span class="bauble" aria-hidden="true"><i class="i0 on"></i></span>tap to open</button>
+<main>
+  <div class="bauble" aria-hidden="true"><i class="i0 on"></i><i class="i1"></i><i class="i2"></i><i class="i3"></i></div>
+  <h1>merry christmas lauren.</h1>
+  <p>your gift is a trip. you choose where and when.</p>
+  <fieldset><legend>where</legend><div class="row" id="where"></div></fieldset>
+  <fieldset><legend>when</legend><div class="row" id="when"></div></fieldset>
+  <p id="msg" aria-live="polite"></p>
+  <a id="send" target="_blank" rel="noopener" aria-disabled="true">send on whatsapp</a>
+</main>
+<script>
+{
+  const PHONE = '33787713690';
+  const places = ['Bali', 'Italy', 'Thailand'];
+  const months = ['July', 'August', 'September', 'October', 'November', 'December'];
+  const $ = id => document.getElementById(id);
+  const fill = (name, list) => $(name).innerHTML = list.map((v, i) =>
+    `<label><input type="radio" name="${name}" id="${name}-${i}" value="${v}"><span>${v.toLowerCase()}</span></label>`).join('');
+  $('where').innerHTML = places.map((v, i) =>
+    `<label><input type="radio" name="where" id="where-${i}" value="${v}"><img src="img/${v.toLowerCase()}.jpg" alt="" width="520" height="680"><span>${v.toLowerCase()}</span></label>`).join('');
+  fill('when', months);
+  const picked = name => document.querySelector(`input[name=${name}]:checked`)?.value;
+
+  const update = () => {
+    const place = picked('where'), month = picked('when');
+    const text = `hi my beautiful baebou :) I choose ${place || '...'} in ${month || '...'}`;
+    $('msg').textContent = text.replace(':) ', ':)\n');
+    const orb = places.indexOf(place) + 1;
+    document.querySelectorAll('main .bauble i').forEach((el, i) => el.classList.toggle('on', i === orb));
+    if (place && month) {
+      $('send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+      $('send').removeAttribute('aria-disabled');
+    }
+  };
+  document.addEventListener('change', update);
+  update();
+
+  // Soft music-box chime, generated in the browser. Browsers only allow sound after a tap.
+  const chime = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ac = new AC(), t0 = ac.currentTime + .08;
+    ac.resume();
+    const out = ac.createGain(), soft = ac.createBiquadFilter(), room = ac.createConvolver(), wet = ac.createGain();
+    out.gain.value = 1.1; soft.type = 'lowpass'; soft.frequency.value = 3200; wet.gain.value = .55;
+    const len = ac.sampleRate * 3.5, buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = buf.getChannelData(c);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3;
+    }
+    room.buffer = buf;
+    soft.connect(out); soft.connect(room); room.connect(wet); wet.connect(out); out.connect(ac.destination);
+    const tone = (f, at, vol, attack, decay) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = t0 + at;
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t + attack);
+      g.gain.exponentialRampToValueAtTime(.0001, t + attack + decay);
+      o.connect(g); g.connect(soft); o.start(t); o.stop(t + attack + decay + .05);
+    };
+    [130.81, 196, 329.63].forEach(f => tone(f, 0, .07, 1.2, 5));
+    [523.25, 659.25, 783.99, 987.77, 1174.66, 1046.5].forEach((f, i) => {
+      const at = i * .3 + (i === 5 ? .25 : 0);
+      tone(f, at, .15, .012, 2.6);
+      tone(f * 2, at, .03, .008, 1.2);
+    });
+    setTimeout(() => ac.close(), 10000);
+  };
+  $('open').addEventListener('click', () => {
+    document.body.classList.remove('closed');
+    try { chime(); } catch {}
+  }, { once: true });
+
+  // Slow, sparse snow.
+  const cv = $('snow'), cx = cv.getContext('2d');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let W, H, flakes = [], last = 0;
+    const flake = y => { const z = Math.random(); return { x: Math.random() * W, y, r: 1.2 + z * 2.4, v: 14 + z * 22, a: .35 + z * .4, p: Math.random() * 6.3 }; };
+    const size = () => {
+      const k = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight; cv.width = W * k; cv.height = H * k; cx.setTransform(k, 0, 0, k, 0, 0);
+      const n = Math.min(70, Math.round(W * H / 14000));
+      while (flakes.length < n) flakes.push(flake(Math.random() * H));
+      flakes.length = n;
+    };
+    const draw = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      cx.clearRect(0, 0, W, H);
+      flakes.forEach((f, i) => {
+        f.y += f.v * dt; f.p += dt * .6;
+        if (f.y > H + 5) f = flakes[i] = flake(-5);
+        cx.fillStyle = `rgba(178,200,224,${f.a})`;
+        cx.beginPath(); cx.arc(f.x + Math.sin(f.p) * 12, f.y, f.r, 0, 6.3); cx.fill();
+      });
+      requestAnimationFrame(draw);
+    };
+    addEventListener('resize', size); size(); requestAnimationFrame(draw);
+  }
+}
+</script>
+</body>
+</html>
